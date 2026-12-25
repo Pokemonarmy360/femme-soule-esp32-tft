@@ -1,19 +1,48 @@
-# Femme Soule — Drunken Goddess Reflux (*Pukey Goddess Shot Trick*) ESP32-C5 ILI9341 Video Player
+<p align="center">
+  <img src="banner.png" alt="Femme Soule — ESP32 ILI9341 Video Player" width="100%">
+</p>
 
-A full-color, **no-SD-card** **ESP32-C5** animation player featuring **Femme Soule** from ***Drunken Goddess Reflux*** (known in Japan as ***Pukey Goddess Shot Trick***) — inspired by the viral *Love Me Not* ESP32/ESP8266 OLED animation projects, upgraded for a **2.8-inch color TFT display (SmartElex ILI9341, 320×240)**.
+<h1 align="center">Femme Soule — ESP32 ILI9341 Video Player</h1>
 
-Plays a crisp **12.19-second, 240×240 @ 15 FPS full-color MJPEG edit** directly from internal flash (**2.08 MB** payload) with **zero SD card, zero extra buttons, and zero flicker**.
+<p align="center">
+  Full-color, <strong>no-SD-card</strong> MJPEG animation player featuring <strong>Femme Soule</strong> from <em>Drunken Goddess Reflux</em> (Japanese title: <em>Pukey Goddess Shot Trick</em>).<br>
+  Inspired by viral <em>Love Me Not</em> ESP32 / ESP8266 OLED projects — upgraded for a <strong>2.8" ILI9341 color TFT display (320×240)</strong>.
+</p>
 
 ---
 
-## Features
+## Preview (Full 12s, Muted Loop)
 
-- **Full-color 240×240 @ 15 FPS playback** centered on the 320×240 landscape screen (native full height, zero distortion, clean black side bars)
-- **No SD card required** — all 181 baseline JPEG frames are stored in internal flash (`PROGMEM` in `video_data.h`)
-- **Zero extra switches or wiring mods** — boots straight into the looping animation
-- **Fast, flicker-free rendering** — decodes straight from flash via `JPEGDEC` inside a single `startWrite()` / `endWrite()` SPI transaction per frame
-- **Drift-free FPS pacing** — timestamp-locked loop timing instead of fixed `delay()`
-- **Waveshare ESP32-C5-WIFI6-KIT safe wiring** — moves SPI `SCK` from `GPIO 6` → `GPIO 8` to avoid the onboard `BAT_ADC` voltage divider
+<p align="center">
+  <img src="preview.gif" alt="Femme Soule 12-second muted looping preview" width="280">
+</p>
+
+<p align="center">
+  <a href="reference_video.mp4">▶ Open full-quality 720×720 <code>reference_video.mp4</code></a>
+</p>
+
+---
+
+## Highlights
+
+- **Full-color 240×240 @ 15 FPS playback** centered on the 320×240 landscape display (full vertical height, clean black side bars, zero distortion)
+- **No SD card required** — all 181 baseline JPEG frames live in internal flash (`PROGMEM` in `video_data.h`, **2.08 MB** payload)
+- **Zero extra switches or buttons** — boots straight into the looping animation
+- **Flicker-free rendering** — `JPEGDEC` decodes directly from flash inside a single `startWrite()` / `endWrite()` SPI transaction per frame
+- **Drift-free FPS pacing** — timestamp-locked loop timing instead of plain `delay()`
+- **Cross-chip ESP32 support** — works on **ESP32-C5**, **ESP32-S3**, and **classic ESP32**
+
+---
+
+## Board Compatibility
+
+| Board | Compatible? | Notes |
+| :--- | :---: | :--- |
+| **ESP32-C5** | ✅ Tested | Waveshare **ESP32-C5-WIFI6-KIT** (`N32R8` — 32 MB Flash / 8 MB PSRAM) |
+| **ESP32-S3** | ✅ Yes | Update the SPI pin `#define`s at the top of the `.ino` to match your board |
+| **Classic ESP32** (`WROOM` / `WROVER`) | ✅ Yes | Update the SPI pin `#define`s at the top of the `.ino` to match your board |
+
+> **Flash & RAM requirements:** This exact 12-second clip compiles to **`2.45 MB` flash** and **`37 KB` SRAM (`11%`)**. Any ESP32 / ESP32-S3 / ESP32-C5 with a **`3MB APP` partition** works (even 4 MB flash with `Huge APP`, no PSRAM needed). **8 MB / 16 MB / 32 MB flash + 8 MB PSRAM** boards (such as the `N32R8`) give you plenty of extra room if you want to embed longer or higher-FPS edits.
 
 ---
 
@@ -21,36 +50,38 @@ Plays a crisp **12.19-second, 240×240 @ 15 FPS full-color MJPEG edit** directly
 
 | File | Description |
 | :--- | :--- |
-| `femme-soule-drunken-goddess-reflux-esp32c5-ili9341.ino` | Main Arduino IDE sketch (open this file; keep `video_data.h` in the same folder) |
-| `video_data.h` | 181 baseline JPEG frames (`240×240`, 4:2:0, `q=75`, ~2.08 MB binary payload) + offset/length tables |
-| `reference_video.mp4` | Original 12.19 s (`720×720`, 30 FPS) reference edit used to generate `video_data.h` |
-| `LICENSE` | MIT License (covers the sketch code and documentation; see [License](#license)) |
-| `README.md` | Wiring diagram, Arduino IDE settings, and technical breakdown |
+| `femme-soule-drunken-goddess-reflux-esp32c5-ili9341.ino` | Main Arduino IDE sketch (keep `video_data.h` in the same folder) |
+| `video_data.h` | 181 baseline JPEG frames (`240×240`, 4:2:0, `q=75`, ~2.08 MB payload) + offset/length tables |
+| `reference_video.mp4` | Original 12.19 s (`720×720`, 30 FPS) reference clip used to build `video_data.h` |
+| `preview.gif` | Full 12.19 s silent looping preview shown above |
+| `banner.png` | Project hero banner |
+| `LICENSE` | MIT License (covers the code and docs; see [License](#license)) |
+| `README.md` | Wiring diagram, Arduino IDE setup, and how it works |
 
 ---
 
-## Hardware Used
+## Hardware Used (Tested Setup)
 
 - **Board:** Waveshare **ESP32-C5-WIFI6-KIT** (`ESP32-C5-WROOM-1-N32R8` — **32 MB Flash**, **8 MB PSRAM**, 240 MHz RISC-V)
-- **Display:** **SmartElex 2.8" TFT LCD Touch Display** (**ILI9341** 240×320 SPI display + **XPT2046** touch controller)
-- **Power / Flashing:** **UART USB-C port** on the ESP32-C5 kit
+- **Display:** **SmartElex 2.8" TFT LCD Touch Display** (**ILI9341** 240×320 SPI + **XPT2046** touch)
+- **Power / Flashing:** **UART USB-C port**
 
-> **Note:** This wiring is based on the Bruce `ESP32-C5-tft` pinout with **only `SCK` moved from `GPIO 6` to `GPIO 8`** because `GPIO 6` is wired to the onboard battery voltage divider (`BAT_ADC`) on the Waveshare ESP32-C5-WIFI6-KIT.
+> **Wiring note:** Follows the Bruce `ESP32-C5-tft` pinout with **only `SCK` moved from `GPIO 6` → `GPIO 8`**, because `GPIO 6` connects to the onboard battery voltage divider (`BAT_ADC`) on the Waveshare ESP32-C5-WIFI6-KIT.
 
 ---
 
-## Wiring Diagram
+## Wiring Diagram (ESP32-C5 + SmartElex 2.8" ILI9341)
 
-### Display Pins (SmartElex 2.8" ILI9341 → ESP32-C5)
+### Display Pins
 
 | SmartElex Pin | ESP32-C5 GPIO | Notes |
 | :--- | :--- | :--- |
-| **VCC** | **3.3V** | *Check the `J1` solder jumper on the back of the display: `J1` closed = `3.3V`, `J1` open = expects `5V` into onboard regulator* |
+| **VCC** | **3.3V** | *Check the `J1` solder jumper on the back: `J1` closed = `3.3V`, `J1` open = expects `5V` into onboard regulator* |
 | **GND** | **GND** | Common ground |
 | **RESET** | **RST / EN** | Tied to board reset (`TFT_RST = -1` in code) |
 | **DC** | **GPIO 24** | Data / Command |
 | **CS** | **GPIO 23** | Display Chip Select |
-| **SCK** | **GPIO 8** | **Changed from `GPIO 6`** (avoids `BAT_ADC` on Waveshare C5-WIFI6-KIT) |
+| **SCK** | **GPIO 8** | **Changed from `GPIO 6`** (avoids `BAT_ADC`) |
 | **SDI (MOSI)** | **GPIO 7** | SPI Data In |
 | **SDO (MISO)** | **GPIO 2** | SPI Data Out |
 | **LED (Backlight)** | **GPIO 25** | Driven `HIGH` in `setup()` |
@@ -65,7 +96,7 @@ Plays a crisp **12.19-second, 240×240 @ 15 FPS full-color MJPEG edit** directly
 | **T_CS** | **GPIO 1** | Held `HIGH` in `setup()` so touch doesn't clash on SPI |
 | **T_IRQ** | *Not connected* | Leave empty |
 
-### ASCII Wiring Diagram
+### ASCII Schematic
 
 ```text
 ESP32-C5 (N32R8)                    SmartElex 2.8" ILI9341
@@ -86,91 +117,86 @@ GPIO 1   -------------------------> T_CS      (touch, kept HIGH in code)
                                     T_IRQ     (leave empty)
 ```
 
-### Hardware Notes
-- **Direct 3.3V logic:** Wire directly — no 10kΩ resistors or level shifters needed for the ESP32-C5.
-- **Never use `GPIO 15`:** Reserved internally for the 8 MB PSRAM on the N32R8 module.
-- **Flash via the UART USB-C port** (not the native USB port if you want Serial Monitor output with `USB CDC On Boot: Disabled`).
-- **If using Bruce firmware with this same wiring:** change SPI clock `GPIO 6` → `GPIO 8` in `boards/ESP32-C5-tft/`.
+- Wire directly (no 10kΩ resistors needed; ESP32 logic is 3.3V).
+- **Never use `GPIO 15`** on the ESP32-C5 N32R8 (reserved internally for 8 MB PSRAM).
+- Flash via the **UART USB-C port**.
+- Using **ESP32** or **ESP32-S3**? Just wire your ILI9341 to your board's SPI pins and edit the `#define TFT_*` lines at the top of the `.ino`.
 
 ---
 
 ## Arduino IDE Setup & Required Settings
 
 ### 1. Board Package
-1. Open **File → Preferences** and add to *Additional Boards Manager URLs*:
+1. **File → Preferences** → add to *Additional Boards Manager URLs*:
    ```text
    https://espressif.github.io/arduino-esp32/package_esp32_index.json
    ```
-2. Open **Tools → Board → Boards Manager**, search **`esp32`** (by Espressif Systems), and install **`3.3.x` or newer**.
+2. **Tools → Board → Boards Manager** → install **`esp32`** (by Espressif Systems, **`3.3.x`** or newer for ESP32-C5).
 
 ### 2. Required Libraries
-Open **Sketch → Include Library → Manage Libraries...** and install:
+**Sketch → Include Library → Manage Libraries...**:
 - **`Adafruit GFX Library`** *(accept dependencies such as Adafruit BusIO)*
 - **`Adafruit ILI9341`**
-- **`JPEGDEC`** *(by Larry Bank — install **`v1.8.2` or newer** for ESP32-C5 RISC-V compatibility)*
+- **`JPEGDEC`** *(by Larry Bank — **`v1.8.2` or newer** for ESP32-C5 RISC-V compatibility)*
 
-### 3. Required **Tools** Menu Settings (Important!)
+### 3. **Tools** Menu Settings (ESP32-C5 N32R8)
 
 | Setting | Value | Why It Matters |
 | :--- | :--- | :--- |
-| **Board** | `ESP32C5 Dev Module` | Targets ESP32-C5 RISC-V |
+| **Board** | `ESP32C5 Dev Module` | Targets ESP32-C5 (pick your matching board for ESP32 / ESP32-S3) |
 | **Port** | *COM port for UART USB-C* | Flashing & Serial Monitor |
 | **USB CDC On Boot** | `"Disabled"` | Routes `Serial` through the UART USB-C port |
-| **CPU Frequency** | `"240MHz (WiFi)"` | Maximum decode speed |
-| **Flash Frequency** | `"80MHz"` | Fast flash reads for JPEG frames |
-| **Flash Mode** | `"QIO"` | Optimal flash throughput |
-| **Flash Size** | **`"32MB (256Mb)"`** *(or `"16MB (128Mb)"` if 32MB isn't listed)* | **Do NOT leave on `"4MB (32Mb)"`!** Lowercase `Mb` is megabits (`32Mb` = only 4 MB). The N32R8 board has **32 MB = 256 Mb**. |
-| **Partition Scheme** | **`"16M Flash (3MB APP/9.9MB FATFS)"`** *(or any option with ≥ `3MB APP`)* | **Fixes `Sketch too big`!** The compiled sketch is ~`2.45 MB` (`2,571,618` bytes), which exceeds the default `1.25 MB` app partition (`1,310,720` bytes). |
+| **CPU Frequency** | `"240MHz (WiFi)"` | Maximum JPEG decode speed |
+| **Flash Frequency** | `"80MHz"` | Fast flash reads |
+| **Flash Mode** | `"QIO"` | Optimal throughput |
+| **Flash Size** | **`"32MB (256Mb)"`** *(or `"16MB (128Mb)"` if 32MB isn't listed)* | **Don't leave on `"4MB (32Mb)"`!** Lowercase `Mb` is megabits (`32Mb` = 4 MB). N32R8 has **32 MB = 256 Mb**. |
+| **Partition Scheme** | **`"16M Flash (3MB APP/9.9MB FATFS)"`** *(or any option with ≥ `3MB APP`)* | **Fixes `Sketch too big`!** Compiled sketch is ~`2.45 MB` (`2,571,618` bytes), exceeding the default `1.25 MB` app partition (`1,310,720` bytes). |
 | **PSRAM** | `"Enabled"` | Matches the N32R8's 8 MB PSRAM |
-| **Erase All Flash Before Sketch Upload** | **`"Enabled"`** *(first upload only)* | Cleanly wipes previous firmware (like Bruce) and old partition/NVS tables. Switch back to `"Disabled"` afterward for faster re-uploads. |
+| **Erase All Flash Before Sketch Upload** | **`"Enabled"`** *(first upload only)* | Cleanly wipes previous firmware (such as Bruce). Turn back to `"Disabled"` afterward for faster re-uploads. |
 | **Upload Speed** | `"921600"` | Drop to `"115200"` if uploads time out |
-| **JTAG Adapter / Matter / Zigbee** | `"Disabled"` | Not used by this sketch |
-
-> **Why did Arduino IDE say "Sketch too big" on a 32 MB board?**
-> By default, Arduino IDE assumes a 4 MB chip and reserves only **`1.25 MB`** for your sketch (`APP0`), leaving the rest for OTA backups and SPIFFS. Changing **Flash Size** + **Partition Scheme** to a **`3MB APP`** layout fixes it immediately.
+| **JTAG Adapter / Matter / Zigbee** | `"Disabled"` | Unused |
 
 ### 4. Upload
-1. Open `femme-soule-drunken-goddess-reflux-esp32c5-ili9341.ino` in Arduino IDE (`video_data.h` automatically opens as a second tab).
-2. Double-check the **Tools** settings above.
-3. Click **Upload (→)**.
-4. *If it stalls at `Connecting........`:* hold **`BOOT`**, tap **`RST`**, wait ~1 second, and release **`BOOT`**.
-5. Open Serial Monitor at **`115200` baud** to see the actual measured loop FPS.
+1. Open `femme-soule-drunken-goddess-reflux-esp32c5-ili9341.ino` (`video_data.h` opens as the second tab automatically).
+2. Confirm the **Tools** settings above and click **Upload (→)**.
+3. *Stuck at `Connecting........`?* Hold **`BOOT`**, tap **`RST`**, wait ~1 second, then release **`BOOT`**.
+4. Open Serial Monitor at **`115200` baud** to see the actual measured loop FPS.
 
 ---
 
 ## How It Works
 
-1. **Frame Extraction:** `reference_video.mp4` (`720×720`, 12.19 s, 30 FPS) is decoded with FFmpeg and scaled using high-quality **Lanczos** resampling to **`240×240` @ `15 FPS`** (**181 frames**).
-2. **MJPEG Encoding:** Each frame is slightly sharpened and saved as a **baseline JPEG** (4:2:0 chroma subsampling, `progressive=False`, quality `q=75`) via Pillow. Total payload: **`2,185,601` bytes (`2.08 MB`)** — average ~12 KB/frame.
-3. **Flash Storage (`PROGMEM`):** All 181 JPEG frames are concatenated into one flat `const uint8_t VIDEO_DATA[] PROGMEM` array in `video_data.h`, indexed by `FRAME_OFFSETS[181]` and `FRAME_LENGTHS[181]`.
-4. **Shared-SPI Bus Safety:** `setup()` drives `TFT_BL` (`GPIO 25`) `HIGH` to turn on the backlight and holds `TOUCH_CS` (`GPIO 1`) `HIGH` so the XPT2046 touch controller stays deselected while sharing `SCK`, `MOSI`, and `MISO`.
-5. **Fast Decoding & Rendering:** For each frame, `JPEGDEC::openFLASH()` reads directly from flash with zero copying, decodes MCU blocks in `RGB565_LITTLE_ENDIAN` format, and pushes each block directly via `tft.setAddrWindow()` + `tft.writePixels()` inside **one `tft.startWrite()` / `tft.endWrite()` SPI transaction per frame**.
-6. **Drift-Free Timing:** Each frame waits until `loopStartMs + ((i + 1) * 1000) / VIDEO_FPS`, keeping playback locked to **15 FPS** without cumulative drift.
+1. **Frame Extraction:** `reference_video.mp4` (`720×720`, 12.19 s, 30 FPS) is resampled to **`240×240` @ `15 FPS`** (**181 frames**) using Lanczos scaling.
+2. **MJPEG Encoding:** Each frame is lightly sharpened and encoded as a **baseline JPEG** (4:2:0, non-progressive, `q=75`) totaling **`2,185,601` bytes (`2.08 MB`)** (~12 KB/frame).
+3. **Flash Storage (`PROGMEM`):** All frames are stored sequentially in `const uint8_t VIDEO_DATA[] PROGMEM` inside `video_data.h`, indexed by `FRAME_OFFSETS[181]` and `FRAME_LENGTHS[181]`.
+4. **Shared SPI Safety:** `setup()` sets `TFT_BL` (`GPIO 25`) `HIGH` and holds `TOUCH_CS` (`GPIO 1`) `HIGH` so the XPT2046 stays quiet on the shared SPI bus.
+5. **Fast Decoding:** `JPEGDEC::openFLASH()` decodes directly from flash into `RGB565_LITTLE_ENDIAN` MCU blocks and streams them with `tft.setAddrWindow()` + `tft.writePixels()` inside one `startWrite()` / `endWrite()` SPI transaction per frame.
+6. **Exact Loop Pacing:** Frame deadlines are computed from `loopStartMs + ((i + 1) * 1000) / VIDEO_FPS`, eliminating cumulative timing drift.
 
 ### Compiled Footprint (ESP32-C5)
-- **Flash (Program Storage):** `2,571,618` bytes (~`2.45 MB` — fits easily in a `3 MB APP` partition)
-- **SRAM (Global Variables):** `37,084` bytes (`11%` of `327,680` bytes)
+- **Program Storage:** `2,571,618` bytes (~`2.45 MB`)
+- **Dynamic Memory (Globals):** `37,084` bytes (`11%` of `327,680` bytes)
 
 ---
 
-## Troubleshooting & Tweaks
+## Troubleshooting
 
-- **White or blank screen:** Check that `LED` is wired to `GPIO 25`, `SCK` is wired to `GPIO 8` (not `GPIO 6`), and `RESET` goes to `RST / EN`.
-- **Glitchy pixels or colors:** Lower `#define SPI_HZ 27000000` to `16000000` if using long Dupont jumper wires.
-- **Slightly under 15 FPS:** If your jumper wires are short, raise `#define SPI_HZ 27000000` to `40000000`.
+- **White or blank screen:** Verify `LED → GPIO 25`, `SCK → GPIO 8` (not `GPIO 6`), and `RESET → RST / EN`.
+- **Glitchy pixels or colors:** Lower `#define SPI_HZ 27000000` to `16000000` for longer jumper wires.
+- **Slightly below 15 FPS:** Raise `#define SPI_HZ` to `40000000` if wires are short.
 - **Upside-down image:** Change `tft.setRotation(1);` to `tft.setRotation(3);`.
-- **Dim screen on 3.3V:** Check the **`J1`** jumper on the back of the SmartElex 2.8" module (`open` expects 5V into the onboard regulator; `closed` bypasses it for 3.3V).
+- **Dim screen on 3.3V:** Check the **`J1`** jumper on the back of the SmartElex module (`open` expects 5V into the onboard regulator; `closed` bypasses it for 3.3V).
 
 ---
 
 ## License
 
-The Arduino sketch (`femme-soule-drunken-goddess-reflux-esp32c5-ili9341.ino`) and documentation (`README.md`) are released under the **MIT License** — see [LICENSE](LICENSE).
+The Arduino sketch and documentation (`README.md`) are released under the **MIT License** — see [LICENSE](LICENSE).
 
-> **Third-party media exclusion:** The MIT License applies **only to the code and documentation**. It does **not** grant rights to `reference_video.mp4`, the embedded video frames inside `video_data.h`, or the character **Femme Soule** / ***Drunken Goddess Reflux*** (***Pukey Goddess Shot Trick***) artwork. All rights to the original game, character, and referenced edit belong to their respective owners.
+> **Third-party media exclusion:** The MIT License covers **the code and documentation only**. It does **not** grant rights to `reference_video.mp4`, `preview.gif`, `banner.png`, the frames inside `video_data.h`, or the **Femme Soule** / ***Drunken Goddess Reflux*** (***Pukey Goddess Shot Trick***) character and artwork. All rights to the original game, character, and referenced edit belong to their respective owners. If you are a rights holder and want the media removed, please open an issue.
 
-## Credits & Notice
+---
 
-- Inspired by the popular DIY *Love Me Not* ESP32 / ESP8266 OLED animation community projects.
-- Character: **Femme Soule** from ***Drunken Goddess Reflux*** (Japanese title: ***Pukey Goddess Shot Trick***).
-- Non-commercial fan electronics demo showing embedded MJPEG playback on an ESP32-C5 + ILI9341 display. If you are a rights holder and would like the reference video/frames removed, please open an issue.
+## Author
+
+Created and developed by **Pokemonarmy360**.

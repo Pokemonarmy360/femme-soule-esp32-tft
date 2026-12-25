@@ -55,8 +55,6 @@
 | `femme-soule-drunken-goddess-reflux-esp32c5-ili9341.ino` | Main Arduino IDE sketch (keep `video_data.h` in the same folder) |
 | `video_data.h` | 181 baseline JPEG frames (`240×240`, 4:2:0, `q=75`, ~2.08 MB payload) + offset/length tables |
 | `reference_video.mp4` | Original 12.19 s (`720×720`, 30 FPS) reference clip used to build `video_data.h` |
-| `preview.gif` | Full 12.19 s silent looping preview shown above |
-| `banner.png` | Project hero banner |
 | `LICENSE` | MIT License (covers the code and docs; see [License](#license)) |
 | `README.md` | Wiring diagram, Arduino IDE setup, and how it works |
 
@@ -195,10 +193,22 @@ GPIO 1   -------------------------> T_CS      (touch, kept HIGH in code)
 
 The Arduino sketch and documentation (`README.md`) are released under the **MIT License** — see [LICENSE](LICENSE).
 
-> **Third-party media exclusion:** The MIT License covers **the code and documentation only**. It does **not** grant rights to `reference_video.mp4`, `preview.gif`, `banner.png`, the frames inside `video_data.h`, or the **Femme Soule** / ***Drunken Goddess Reflux*** (***Pukey Goddess Shot Trick***) character and artwork. All rights to the original game, character, and referenced edit belong to their respective owners. If you are a rights holder and want the media removed, please open an issue.
+> **Third-party media exclusion:** The MIT License covers **the code and documentation only**. It does **not** grant rights to `reference_video.mp4`, the preview GIF, the banner, the frames inside `video_data.h`, or the **Femme Soule** / ***Drunken Goddess Reflux*** (***Pukey Goddess Shot Trick***) character and artwork. All rights to the original game, character, and referenced edit belong to their respective owners. If you are a rights holder and want the media removed, please open an issue.
 
 ---
 
 ## Author
 
-Created and developed by **Pokemonarmy360**.
+Created and developed by [@Pokemonarmy360](https://github.com/Pokemonarmy360) — Concept, design, testing, and development.
+
+---
+
+## 💖 Support / Contact
+
+Want to test builds, share feedback, or support this project? Connect directly:
+
+[![GitHub](https://img.shields.io/badge/GitHub-Pokemonarmy360-%23121011.svg?style=flat&logo=github&logoColor=white)](https://github.com/Pokemonarmy360) [![Instagram](https://img.shields.io/badge/Instagram-Pokemonarmy360-%23E4405F.svg?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/pokemonarmy360/) [![Discord](https://img.shields.io/badge/Discord-Pokemonarmy360%20Server-%235865F2.svg?style=flat&logo=discord&logoColor=white)](https://discord.gg/gxNmbHDCXB)
+
+- 🐙 **GitHub:** [@Pokemonarmy360](https://github.com/Pokemonarmy360)
+- 📸 **Instagram:** [Pokemonarmy360](https://www.instagram.com/pokemonarmy360/)
+- 💬 **Discord Server:** [Pokemonarmy360](https://discord.gg/gxNmbHDCXB)

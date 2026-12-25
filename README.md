@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="banner.png" alt="Femme Soule — ESP32 ILI9341 Video Player" width="100%">
+  <img src="https://github.com/user-attachments/assets/4d2868c4-67e9-4981-b366-f8a0981ff694" alt="Femme Soule — ESP32 ILI9341 Video Player" width="100%">
+
 </p>
 
 <h1 align="center">Femme Soule — ESP32 ILI9341 Video Player</h1>
@@ -14,7 +15,8 @@
 ## Preview (Full 12s, Muted Loop)
 
 <p align="center">
-  <img src="preview.gif" alt="Femme Soule 12-second muted looping preview" width="280">
+  <img src="https://github.com/user-attachments/assets/f4f410db-62c9-4016-bd8e-37f4ff86398f" alt="Femme Soule 12-second muted looping preview" width="280">
+
 </p>
 
 <p align="center">

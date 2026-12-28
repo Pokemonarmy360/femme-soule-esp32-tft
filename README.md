@@ -7,7 +7,8 @@
 
 <p align="center">
   Full-color, <strong>no-SD-card</strong> MJPEG animation player featuring <strong>Femme Soule</strong> from <em>Drunken Goddess Reflux</em> (Japanese title: <em>Pukey Goddess Shot Trick</em>).<br>
-  Inspired by viral <em>Love Me Not</em> ESP32 / ESP8266 OLED projects — upgraded for a <strong>2.8" ILI9341 color TFT display (320×240)</strong>.
+  Inspired by viral <em>Love Me Not</em> ESP32 / ESP8266 OLED projects — upgraded for a <strong>2.8" ILI9341 color TFT display (320×240)</strong>.<br>
+  Built with <a href="https://pokemonarmy360.github.io/esp32-video2h/"><strong>ESP32 Video2H</strong></a> (<a href="https://github.com/Pokemonarmy360/esp32-video2h">repo</a>)
 </p>
 
 ---
@@ -22,6 +23,10 @@
 <p align="center">
   <a href="reference_video.mp4">▶ Open full-quality 720×720 <code>reference_video.mp4</code></a>
 </p>
+
+> [!TIP]
+> **Made with [ESP32 Video2H](https://pokemonarmy360.github.io/esp32-video2h/) ([GitHub repo](https://github.com/Pokemonarmy360/esp32-video2h))!**
+> You can generate your own `video_data.h` right inside the free, browser-based **ESP32 Video2H** web app — no installs, no Python, no FFmpeg, and zero uploads. Supports MP4, WebM, MOV, and GIF for OLED, Color TFT, and E-Paper displays.
 
 ---
 
